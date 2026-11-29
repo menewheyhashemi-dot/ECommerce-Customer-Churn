@@ -12,7 +12,7 @@ const columns = [
   "SatisfactionScore",
   "Complain",
   "DaySinceLastOrder",
-  "CashBankAmount",
+  "CashBackAmount",
   "Churn"
 ];
 
