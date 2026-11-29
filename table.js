@@ -52,7 +52,9 @@ function renderTable(rows) {
     const tr = document.createElement("tr");
     columns.forEach(function (column) {
       const td = document.createElement("td");
-      td.textContent = row[column]; // textContent is safe (no HTML injection)
+      td.textContent = column === "CashBackAmount"
+            ? row.CashBackAmount
+            :row[column]; // textContent is safe (no HTML injection)
       tr.appendChild(td);
     });
     tbody.appendChild(tr);
