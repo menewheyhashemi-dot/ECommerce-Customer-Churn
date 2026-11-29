@@ -396,3 +396,444 @@ if (categoryCanvas) {
   });
 
 }
+/* =========================================
+   9. CASHBACK DATA PREPARATION
+========================================= */
+
+// Separate customers by churn status
+
+const retainedCashback = data
+    .filter(row => !isChurned(row))
+    .map(row => Number(row.CashbackAmount))
+    .filter(value => Number.isFinite(value));
+
+const churnedCashback = data
+    .filter(row => isChurned(row))
+    .map(row => Number(row.CashbackAmount))
+    .filter(value => Number.isFinite(value));
+
+
+// Calculate median
+
+function calculateMedian(values) {
+
+    if (values.length === 0) return null;
+
+    const sorted = [...values].sort((a, b) => a - b);
+
+    const middle = Math.floor(sorted.length / 2);
+
+    if (sorted.length % 2 === 0) {
+        return (sorted[middle - 1] + sorted[middle]) / 2;
+    }
+
+    return sorted[middle];
+
+}
+
+
+// Calculate statistics
+
+const retainedMedian = calculateMedian(retainedCashback);
+const churnedMedian = calculateMedian(churnedCashback);
+
+const cashbackSummary = document.getElementById(
+    "cashbackDistributionSummary"
+);
+
+if (cashbackSummary) {
+
+    cashbackSummary.innerHTML = `
+        Retained: ${retainedCashback.length} customers |
+        Median: ${retainedMedian === null ? "N/A" : retainedMedian.toFixed(2)}
+        <br>
+        Churned: ${churnedCashback.length} customers |
+        Median: ${churnedMedian === null ? "N/A" : churnedMedian.toFixed(2)}
+    `;
+
+}
+/* =========================================
+   10. CASHBACK DISTRIBUTION
+   VIOLIN PLOT
+========================================= */
+
+const cashbackDistributionCanvas = document.getElementById(
+    "cashbackDistributionChart"
+);
+
+if (
+    cashbackDistributionCanvas &&
+    typeof ChartBoxPlot !== "undefined" &&
+    retainedCashback.length > 0 &&
+    churnedCashback.length > 0
+) {
+
+    new Chart(cashbackDistributionCanvas, {
+
+        type: "violin",
+
+        data: {
+
+            labels: [
+                "Retained Customers",
+                "Churned Customers"
+            ],
+
+            datasets: [{
+
+                label: "Cashback Amount",
+
+                data: [
+                    retainedCashback,
+                    churnedCashback
+                ],
+
+                backgroundColor: [
+                    "rgba(52, 211, 153, 0.55)",
+                    "rgba(245, 158, 11, 0.55)"
+                ],
+
+                borderColor: [
+                    "#34D399",
+                    "#F59E0B"
+                ],
+
+                borderWidth: 2
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    labels: {
+                        color: "#F1F5F9"
+                    }
+
+                },
+
+                tooltip: {
+
+                    backgroundColor: "#142541",
+
+                    titleColor: "#22D3E6",
+
+                    bodyColor: "#F1F5F9"
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    ticks: {
+                        color: "#94A3B8"
+                    },
+
+                    grid: {
+                        display: false
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero: false,
+
+                    title: {
+
+                        display: true,
+
+                        text: "Cashback Amount",
+
+                        color: "#94A3B8"
+
+                    },
+
+                    ticks: {
+                        color: "#94A3B8"
+                    },
+
+                    grid: {
+                        color: "#233653"
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+/* =========================================
+   11. CHURN RATE BY CASHBACK RANGE
+   LINE CHART
+========================================= */
+
+// Get valid cashback records
+
+const validCashbackRows = data.filter(row => {
+
+    return row.CashbackAmount !== null &&
+           row.CashbackAmount !== undefined &&
+           row.CashbackAmount !== "" &&
+           Number.isFinite(Number(row.CashbackAmount));
+
+});
+
+
+// Find minimum and maximum cashback
+
+const cashbackNumbers = validCashbackRows.map(
+    row => Number(row.CashbackAmount)
+);
+
+if (cashbackNumbers.length > 0) {
+
+    const minCashback = Math.min(...cashbackNumbers);
+
+    const maxCashback = Math.max(...cashbackNumbers);
+
+
+    // Divide cashback into 5 equal-width ranges
+
+    const binCount = minCashback === maxCashback ? 1 : 5;
+
+    const binWidth = (maxCashback - minCashback) / binCount;
+
+
+    const cashbackBins = Array.from(
+        { length: binCount },
+        (_, index) => ({
+
+            min: minCashback + index * binWidth,
+
+            max: index === binCount - 1
+                ? maxCashback
+                : minCashback + (index + 1) * binWidth,
+
+            total: 0,
+
+            churned: 0
+
+        })
+    );
+
+
+    // Assign customers to cashback ranges
+
+    validCashbackRows.forEach(row => {
+
+        const amount = Number(row.CashbackAmount);
+
+        const binIndex = binWidth === 0
+            ? 0
+            : Math.min(
+                binCount - 1,
+                Math.floor((amount - minCashback) / binWidth)
+            );
+
+        const bin = cashbackBins[binIndex];
+
+        bin.total++;
+
+        if (isChurned(row)) {
+            bin.churned++;
+        }
+
+    });
+
+
+    // Calculate churn rate
+
+    const usedBins = cashbackBins.filter(
+        bin => bin.total > 0
+    );
+
+    const cashbackRangeLabels = usedBins.map(bin => {
+
+        if (bin.min === bin.max) {
+            return bin.min.toFixed(2);
+        }
+
+        return bin.min.toFixed(2) +
+            " - " +
+            bin.max.toFixed(2);
+
+    });
+
+
+    const cashbackChurnRates = usedBins.map(bin => {
+
+        return (bin.churned / bin.total) * 100;
+
+    });
+
+
+    // Create line chart
+
+    const cashbackChurnCanvas = document.getElementById(
+        "cashbackChurnChart"
+    );
+
+    if (cashbackChurnCanvas) {
+
+        new Chart(cashbackChurnCanvas, {
+
+            type: "line",
+
+            data: {
+
+                labels: cashbackRangeLabels,
+
+                datasets: [{
+
+                    label: "Churn Rate (%)",
+
+                    data: cashbackChurnRates,
+
+                    borderColor: "#22D3E6",
+
+                    backgroundColor: "rgba(34, 211, 230, 0.15)",
+
+                    borderWidth: 3,
+
+                    pointBackgroundColor: "#F59E0B",
+
+                    pointBorderColor: "#FFFFFF",
+
+                    pointRadius: 6,
+
+                    pointHoverRadius: 9,
+
+                    tension: 0.35,
+
+                    fill: true
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        labels: {
+                            color: "#F1F5F9"
+                        }
+
+                    },
+
+                    tooltip: {
+
+                        backgroundColor: "#142541",
+
+                        titleColor: "#22D3E6",
+
+                        bodyColor: "#F1F5F9",
+
+                        callbacks: {
+
+                            label: function(context) {
+
+                                const bin = usedBins[context.dataIndex];
+
+                                return [
+                                    "Churn Rate: " +
+                                    context.parsed.y.toFixed(1) + "%",
+
+                                    "Churned: " + bin.churned,
+
+                                    "Total Customers: " + bin.total
+
+                                ];
+
+                            }
+
+                        }
+
+                    }
+
+                },
+
+                scales: {
+
+                    x: {
+
+                        title: {
+
+                            display: true,
+
+                            text: "Cashback Amount Range",
+
+                            color: "#94A3B8"
+
+                        },
+
+                        ticks: {
+                            color: "#94A3B8"
+                        },
+
+                        grid: {
+                            display: false
+                        }
+
+                    },
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        max: 100,
+
+                        title: {
+
+                            display: true,
+
+                            text: "Churn Rate (%)",
+
+                            color: "#94A3B8"
+
+                        },
+
+                        ticks: {
+
+                            color: "#94A3B8",
+
+                            callback: value => value + "%"
+
+                        },
+
+                        grid: {
+                            color: "#233653"
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+}

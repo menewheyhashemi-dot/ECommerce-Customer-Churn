@@ -162,6 +162,56 @@
 
         </section>
 
+        <!-- CASHBACK ANALYSIS -->
+
+<section class="charts-grid">
+
+    <!-- Cashback Distribution -->
+
+    <div class="card chart-card">
+
+        <div class="section-title">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Cashback Distribution</h2>
+        </div>
+
+        <p class="chart-description">
+            Cashback distribution comparison between
+            churned and retained customers.
+        </p>
+
+        <div id="cashbackDistributionSummary"
+             class="chart-description">
+        </div>
+
+        <div class="chart-wrapper">
+            <canvas id="cashbackDistributionChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- Churn Rate by Cashback -->
+
+    <div class="card chart-card">
+
+        <div class="section-title">
+            <i class="fa-solid fa-chart-line"></i>
+            <h2>Churn Rate by Cashback Range</h2>
+        </div>
+
+        <p class="chart-description">
+            Customer churn rate across different
+            cashback amount ranges.
+        </p>
+
+        <div class="chart-wrapper">
+            <canvas id="cashbackChurnChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
 
         <!-- CUSTOMER TABLE -->
         <section class="card table-card" id="customers">
@@ -203,12 +253,17 @@
 
 
   <!-- JavaScript -->
-  <script src="data.js"></script>
-  <script src="table.js"></script>
+<script src="data.js"></script>
+<script src="table.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
-  <script src="charts.js"></script>
+<!-- Violin Plot Plugin -->
+<script src="https://cdn.jsdelivr.net/npm/@sgratzl/chartjs-chart-boxplot@4.4.5/build/index.umd.min.js"></script>
+
+<!-- Main Charts -->
+<script src="charts.js"></script>
 
 </body>
 </html>

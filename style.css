@@ -828,3 +828,26 @@ tbody tr:hover {
     transform: translateX(-5%) translateY(-15px) scaleY(0.85);
   }
 }
+
+/* =================================
+   CASHBACK CHARTS
+================================= */
+
+.chart-description {
+    color: #94A3B8;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+#cashbackDistributionSummary {
+    color: #22D3E6;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+#cashbackDistributionChart,
+#cashbackChurnChart {
+    max-width: 100%;
+}
