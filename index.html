@@ -213,6 +213,81 @@
 
 </section>
 
+<!-- CUSTOMER CHURN ANALYSIS -->
+
+<section class="charts-grid" id="churnFactors">
+
+    <!-- Churn by Satisfaction -->
+    <div class="card chart-card">
+        <div class="section-title">
+            <i class="fa-solid fa-star"></i>
+            <h2>Churn by Satisfaction</h2>
+        </div>
+
+        <p class="chart-description">
+            Churn rate across different satisfaction scores.
+        </p>
+
+        <div class="chart-wrapper">
+            <canvas id="satisfactionChurnChart"></canvas>
+        </div>
+    </div>
+
+
+    <!-- Churn by Complaint -->
+    <div class="card chart-card">
+        <div class="section-title">
+            <i class="fa-solid fa-comment-dots"></i>
+            <h2>Churn by Complaint</h2>
+        </div>
+
+        <p class="chart-description">
+            Comparison of churn rates between customers
+            with and without complaints.
+        </p>
+
+        <div class="chart-wrapper">
+            <canvas id="complaintChurnChart"></canvas>
+        </div>
+    </div>
+
+
+    <!-- Churn by Day Since Last Order -->
+    <div class="card chart-card">
+        <div class="section-title">
+            <i class="fa-solid fa-calendar-days"></i>
+            <h2>Churn by Day Since Last Order</h2>
+        </div>
+
+        <p class="chart-description">
+            Churn rate based on days since the last order.
+        </p>
+
+        <div class="chart-wrapper">
+            <canvas id="lastOrderChurnChart"></canvas>
+        </div>
+    </div>
+
+
+    <!-- Churn by Warehouse to Home -->
+    <div class="card chart-card">
+        <div class="section-title">
+            <i class="fa-solid fa-house"></i>
+            <h2>Churn by Warehouse to Home</h2>
+        </div>
+
+        <p class="chart-description">
+            Churn rate across different warehouse-to-home
+            distance ranges.
+        </p>
+
+        <div class="chart-wrapper">
+            <canvas id="warehouseChurnChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
         <!-- CUSTOMER TABLE -->
         <section class="card table-card" id="customers">
 

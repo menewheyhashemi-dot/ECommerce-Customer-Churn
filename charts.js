@@ -837,3 +837,416 @@ if (cashbackNumbers.length > 0) {
     }
 
 }
+
+/* =========================================
+   12. CUSTOMER CHURN ANALYSIS
+   FOUR HORIZONTAL BAR CHARTS
+========================================= */
+
+// Helper: Add customer to a group
+
+function addChurnGroup(stats, key, row) {
+
+    if (!stats[key]) {
+        stats[key] = {
+            total: 0,
+            churned: 0
+        };
+    }
+
+    stats[key].total++;
+
+    if (isChurned(row)) {
+        stats[key].churned++;
+    }
+
+}
+
+
+// Helper: Create horizontal churn rate chart
+
+function createHorizontalChurnChart(
+    canvasId,
+    labels,
+    stats,
+    color
+) {
+
+    const canvas = document.getElementById(canvasId);
+
+    if (!canvas || labels.length === 0) return;
+
+    const groupData = labels.map(label => stats[label]);
+
+    const rates = groupData.map(group =>
+        group.total > 0
+            ? (group.churned / group.total) * 100
+            : 0
+    );
+
+    new Chart(canvas, {
+
+        type: "bar",
+
+        data: {
+
+            labels: labels,
+
+            datasets: [{
+
+                label: "Churn Rate (%)",
+
+                data: rates,
+
+                backgroundColor: color,
+
+                borderColor: color,
+
+                borderWidth: 1,
+
+                borderRadius: 7,
+
+                barThickness: 22,
+
+                maxBarThickness: 28
+
+            }]
+
+        },
+
+        options: {
+
+            indexAxis: "y",
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+
+                    backgroundColor: "#142541",
+
+                    titleColor: "#22D3E6",
+
+                    bodyColor: "#F1F5F9",
+
+                    callbacks: {
+
+                        label: function(context) {
+
+                            return "Churn Rate: " +
+                                context.parsed.x.toFixed(1) + "%";
+
+                        },
+
+                        afterLabel: function(context) {
+
+                            const group = groupData[context.dataIndex];
+
+                            return [
+                                "Churned Customers: " + group.churned,
+                                "Total Customers: " + group.total,
+                                "Retained Customers: " +
+                                    (group.total - group.churned)
+                            ];
+
+                        }
+
+                    }
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    beginAtZero: true,
+
+                    max: 100,
+
+                    title: {
+
+                        display: true,
+
+                        text: "Churn Rate (%)",
+
+                        color: "#94A3B8"
+
+                    },
+
+                    ticks: {
+
+                        color: "#94A3B8",
+
+                        callback: value => value + "%"
+
+                    },
+
+                    grid: {
+
+                        color: "#233653"
+
+                    }
+
+                },
+
+                y: {
+
+                    ticks: {
+
+                        color: "#F1F5F9",
+
+                        font: {
+                            size: 12
+                        }
+
+                    },
+
+                    grid: {
+
+                        display: false
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// =========================================
+// 1. CHURN BY SATISFACTION
+// =========================================
+
+const satisfactionStats = {};
+
+data.forEach(row => {
+
+    if (
+        row.SatisfactionScore === null ||
+        row.SatisfactionScore === undefined ||
+        row.SatisfactionScore === ""
+    ) return;
+
+    const score = Number(row.SatisfactionScore);
+
+    if (!Number.isInteger(score) || score < 1 || score > 5) {
+        return;
+    }
+
+    addChurnGroup(satisfactionStats, String(score), row);
+
+});
+
+const satisfactionLabels = ["1", "2", "3", "4", "5"]
+    .filter(label => satisfactionStats[label]);
+
+createHorizontalChurnChart(
+
+    "satisfactionChurnChart",
+
+    satisfactionLabels,
+
+    satisfactionStats,
+
+    "rgba(59, 130, 246, 0.85)"
+
+);
+
+
+// =========================================
+// 2. CHURN BY COMPLAINT
+// =========================================
+
+const complaintStats = {};
+
+data.forEach(row => {
+
+    if (
+        row.Complain === null ||
+        row.Complain === undefined ||
+        row.Complain === ""
+    ) return;
+
+    const complaint = String(row.Complain)
+        .trim()
+        .toLowerCase();
+
+    let label;
+
+    if (["0", "false", "no"].includes(complaint)) {
+
+        label = "No Complaint";
+
+    } else if (["1", "true", "yes"].includes(complaint)) {
+
+        label = "With Complaint";
+
+    } else {
+
+        return;
+
+    }
+
+    addChurnGroup(complaintStats, label, row);
+
+});
+
+const complaintLabels = [
+    "No Complaint",
+    "With Complaint"
+].filter(label => complaintStats[label]);
+
+createHorizontalChurnChart(
+
+    "complaintChurnChart",
+
+    complaintLabels,
+
+    complaintStats,
+
+    "rgba(245, 158, 11, 0.85)"
+
+);
+
+
+// =========================================
+// 3. CHURN BY DAY SINCE LAST ORDER
+// =========================================
+
+const lastOrderStats = {};
+
+data.forEach(row => {
+
+    if (
+        row.DaySinceLastOrder === null ||
+        row.DaySinceLastOrder === undefined ||
+        row.DaySinceLastOrder === ""
+    ) return;
+
+    const days = Number(row.DaySinceLastOrder);
+
+    if (!Number.isFinite(days) || days < 0) return;
+
+    let label;
+
+    if (days <= 2) {
+
+        label = "0–2 Days";
+
+    } else if (days <= 5) {
+
+        label = "3–5 Days";
+
+    } else if (days <= 8) {
+
+        label = "6–8 Days";
+
+    } else if (days <= 11) {
+
+        label = "9–11 Days";
+
+    } else {
+
+        label = "12+ Days";
+
+    }
+
+    addChurnGroup(lastOrderStats, label, row);
+
+});
+
+const lastOrderLabels = [
+    "0–2 Days",
+    "3–5 Days",
+    "6–8 Days",
+    "9–11 Days",
+    "12+ Days"
+].filter(label => lastOrderStats[label]);
+
+createHorizontalChurnChart(
+
+    "lastOrderChurnChart",
+
+    lastOrderLabels,
+
+    lastOrderStats,
+
+    "rgba(34, 211, 230, 0.85)"
+
+);
+
+
+// =========================================
+// 4. CHURN BY WAREHOUSE TO HOME
+// =========================================
+
+const warehouseStats = {};
+
+data.forEach(row => {
+
+    if (
+        row.WarehouseToHome === null ||
+        row.WarehouseToHome === undefined ||
+        row.WarehouseToHome === ""
+    ) return;
+
+    const distance = Number(row.WarehouseToHome);
+
+    if (!Number.isFinite(distance) || distance < 0) return;
+
+    let label;
+
+    if (distance <= 10) {
+
+        label = "0–10";
+
+    } else if (distance <= 20) {
+
+        label = "11–20";
+
+    } else if (distance <= 30) {
+
+        label = "21–30";
+
+    } else {
+
+        label = "31+";
+
+    }
+
+    addChurnGroup(warehouseStats, label, row);
+
+});
+
+const warehouseLabels = [
+    "0–10",
+    "11–20",
+    "21–30",
+    "31+"
+].filter(label => warehouseStats[label]);
+
+createHorizontalChurnChart(
+
+    "warehouseChurnChart",
+
+    warehouseLabels,
+
+    warehouseStats,
+
+    "rgba(167, 139, 250, 0.85)"
+
+);

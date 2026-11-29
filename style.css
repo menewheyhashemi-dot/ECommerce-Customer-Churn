@@ -851,3 +851,38 @@ tbody tr:hover {
 #cashbackChurnChart {
     max-width: 100%;
 }
+
+/* =========================================
+   CUSTOMER CHURN ANALYSIS
+========================================= */
+
+#churnFactors {
+    margin-top: 24px;
+}
+
+#churnFactors .chart-wrapper {
+    height: 320px;
+}
+
+#churnFactors .chart-description {
+    color: #94A3B8;
+    font-size: 13px;
+    margin: 12px 0 18px;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+
+    #churnFactors {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #churnFactors .chart-wrapper {
+        height: 280px;
+    }
+
+}
