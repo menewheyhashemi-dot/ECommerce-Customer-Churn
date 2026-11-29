@@ -886,3 +886,100 @@ tbody tr:hover {
     }
 
 }
+
+/* =================================
+   DASHBOARD ANIMATIONS
+================================= */
+
+/* Smooth page scrolling */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Card hover effect */
+
+.card {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(34, 211, 238, 0.12);
+}
+
+/* KPI animation */
+
+.kpi-card {
+    transition: all 0.35s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-7px) scale(1.02);
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.18);
+}
+
+/* Chart entrance */
+
+@keyframes chartFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chart-card {
+    animation: chartFadeIn 0.8s ease both;
+}
+
+/* Gradient background */
+
+body {
+    background-size: 200% 200%;
+    animation: backgroundMove 18s ease infinite;
+}
+
+@keyframes backgroundMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Button effects */
+
+button {
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
