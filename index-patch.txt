@@ -1,0 +1,28 @@
+STAGE 1 — INDEX.HTML SMALL PATCH
+
+1) In <head>, keep the existing style.css link and add this immediately AFTER it:
+
+<link rel="stylesheet" href="premium.css">
+
+2) Give the first charts section an analytics anchor:
+Find the first occurrence of:
+<section class="charts-grid">
+
+Change ONLY that first occurrence to:
+<section class="charts-grid" id="analytics">
+
+3) Fix the Orders navigation item so it does not misleadingly jump to the customer table.
+Find:
+<a href="#customers" class="menu-item">
+  <i class="fa-solid fa-cart-shopping"></i>
+  <span>Orders</span>
+</a>
+
+Replace it with:
+<a href="#churnFactors" class="menu-item">
+  <i class="fa-solid fa-chart-line"></i>
+  <span>Churn Factors</span>
+</a>
+
+No changes are required in data.js, charts.js or table.js for Stage 1.
+Keep the existing script order exactly as it is.
