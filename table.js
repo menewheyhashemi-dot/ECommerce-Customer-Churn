@@ -1,89 +1,131 @@
-// ---------- Get the page elements we need ----------
+// =========================================================
+// CUSTOMER TABLE — search + status/category filters
+// =========================================================
+
 const tableContainer = document.getElementById("tableContainer");
 const searchBox = document.getElementById("searchBox");
 const rowCount = document.getElementById("rowCount");
+const statusFilter = document.getElementById("statusFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+const headerSearch = document.getElementById("headerSearch");
 
-// ---------- The exact 8 columns shown in the table (and used by the search) ----------
-// Any other keys that may exist in data.js are ignored.
 const columns = [
-  "Tenure",
-  "WarehouseToHome",
-  "PreferedOrderCat",
-  "SatisfactionScore",
-  "Complain",
-  "DaySinceLastOrder",
-  "CashBackAmount",
-  "Churn"
+  "Tenure",
+  "WarehouseToHome",
+  "PreferedOrderCat",
+  "SatisfactionScore",
+  "Complain",
+  "DaySinceLastOrder",
+  "CashbackAmount",
+  "Churn"
 ];
 
-// ---------- Build the table for a given list of rows ----------
+function tableIsChurned(row) {
+  const value = String(row.Churn).trim().toLowerCase();
+  return value === "1" || value === "true" || value === "yes";
+}
+
+function populateCategoryFilter() {
+  if (!categoryFilter) return;
+
+  const categories = [...new Set(
+    data.map(row => String(row.PreferedOrderCat || "").trim()).filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b));
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categoryFilter.appendChild(option);
+  });
+}
+
 function renderTable(rows) {
-  // Remove the old table before drawing a new one
-  tableContainer.innerHTML = "";
+  if (!tableContainer) return;
 
-  // Show how many rows are visible
-  rowCount.textContent = "Showing " + rows.length + " of " + data.length + " customers";
+  tableContainer.innerHTML = "";
 
-  // If nothing matches, show a friendly message
-  if (rows.length === 0) {
-    const message = document.createElement("p");
-    message.className = "no-results";
-    message.textContent = "No matching customers found.";
-    tableContainer.appendChild(message);
-    return;
-  }
+  if (rowCount) {
+    rowCount.textContent = `Showing ${rows.length.toLocaleString()} of ${data.length.toLocaleString()} customers`;
+  }
 
-  const table = document.createElement("table");
+  if (rows.length === 0) {
+    const message = document.createElement("p");
+    message.className = "no-results";
+    message.textContent = "No matching customers found.";
+    tableContainer.appendChild(message);
+    return;
+  }
 
-  // Header row: one <th> per column
-  const thead = document.createElement("thead");
-  const headerRow = document.createElement("tr");
-  columns.forEach(function (column) {
-    const th = document.createElement("th");
-    th.textContent = column;
-    headerRow.appendChild(th);
-  });
-  thead.appendChild(headerRow);
-  table.appendChild(thead);
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
 
-  // Body rows: one <tr> per customer, one <td> per column
-  const tbody = document.createElement("tbody");
-  rows.forEach(function (row) {
-    const tr = document.createElement("tr");
-    columns.forEach(function (column) {
-      const td = document.createElement("td");
-      td.textContent = column === "CashBackAmount"
-            ? row.CashBackAmount
-            :row[column]; // textContent is safe (no HTML injection)
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-  table.appendChild(tbody);
+  columns.forEach(column => {
+    const th = document.createElement("th");
+    th.textContent = column === "CashbackAmount" ? "Cashback Amount" : column;
+    headerRow.appendChild(th);
+  });
 
-  tableContainer.appendChild(table);
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+
+  rows.forEach(row => {
+    const tr = document.createElement("tr");
+
+    columns.forEach(column => {
+      const td = document.createElement("td");
+      const value = row[column];
+      td.textContent = value === null || value === undefined || value === ""
+        ? "—"
+        : value;
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  tableContainer.appendChild(table);
 }
 
-// ---------- Filter rows using the text typed in the search box ----------
 function filterRows() {
-  const query = searchBox.value.trim().toLowerCase();
+  const query = searchBox ? searchBox.value.trim().toLowerCase() : "";
+  const status = statusFilter ? statusFilter.value : "all";
+  const category = categoryFilter ? categoryFilter.value : "all";
 
-  // Empty search: show everything
-  if (query === "") {
-    renderTable(data);
-    return;
-  }
+  const filtered = data.filter(row => {
+    const matchesSearch = !query || columns.some(column =>
+      String(row[column] ?? "").toLowerCase().includes(query)
+    );
 
-  // Keep a row if ANY of the 8 displayed columns contains the search text
-  const filtered = data.filter(function (row) {
-    return columns.some(function (column) {
-      return String(row[column]).toLowerCase().includes(query);
-    });
-  });
+    const matchesStatus =
+      status === "all" ||
+      (status === "churned" && tableIsChurned(row)) ||
+      (status === "retained" && !tableIsChurned(row));
 
-  renderTable(filtered);
+    const matchesCategory =
+      category === "all" ||
+      String(row.PreferedOrderCat || "").trim() === category;
+
+    return matchesSearch && matchesStatus && matchesCategory;
+  });
+
+  renderTable(filtered);
 }
 
-// ---------- Start: draw the full table, then filter live on every keystroke ----------
+populateCategoryFilter();
 renderTable(data);
-searchBox.addEventListener("input", filterRows);
+
+if (searchBox) searchBox.addEventListener("input", filterRows);
+if (statusFilter) statusFilter.addEventListener("change", filterRows);
+if (categoryFilter) categoryFilter.addEventListener("change", filterRows);
+
+if (headerSearch && searchBox) {
+  headerSearch.addEventListener("input", () => {
+    searchBox.value = headerSearch.value;
+    filterRows();
+  });
+}

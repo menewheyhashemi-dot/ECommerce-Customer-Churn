@@ -1,0 +1,248 @@
+/* =========================================================
+   CHURN DASHBOARD — STAGE 2
+   Additive styles for insights and customer-table filters.
+========================================================= */
+
+.insights-section {
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 22px;
+  border: 1px solid rgba(142, 165, 208, .15);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(18, 31, 56, .78), rgba(10, 18, 35, .76));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .16);
+}
+
+.insights-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.insights-heading .eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #63dff3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.insights-heading h2 {
+  color: #edf3ff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.insights-heading p {
+  margin-top: 4px;
+  color: #9aa9c2;
+  font-size: 12px;
+}
+
+.insights-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(69, 214, 160, .2);
+  border-radius: 30px;
+  color: #8be4c1;
+  background: rgba(69, 214, 160, .07);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.insights-live i {
+  font-size: 6px;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.insight-card {
+  min-width: 0;
+  min-height: 132px;
+  padding: 15px;
+  border: 1px solid rgba(142, 165, 208, .13);
+  border-radius: 15px;
+  background: rgba(7, 14, 28, .52);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.insight-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(101, 226, 245, .3);
+  background: rgba(14, 27, 49, .85);
+}
+
+.insight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.insight-label {
+  color: #9eacc4;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.insight-icon {
+  display: grid;
+  flex: 0 0 29px;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(84, 217, 244, .1);
+  color: #65dff3;
+  font-size: 12px;
+}
+
+.insight-value {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #f1f6ff;
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.insight-note {
+  display: block;
+  margin-top: 7px;
+  color: #8f9fb9;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.insight-purple .insight-icon {
+  color: #b9a2ff;
+  background: rgba(167, 139, 250, .12);
+}
+
+.insight-amber .insight-icon {
+  color: #ffc66e;
+  background: rgba(245, 185, 95, .12);
+}
+
+.insight-green .insight-icon {
+  color: #71dfb4;
+  background: rgba(69, 214, 160, .12);
+}
+
+.table-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.filter-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(142, 165, 208, .16);
+  border-radius: 11px;
+  background: rgba(10, 19, 37, .7);
+}
+
+.filter-control span {
+  color: #93a4bf;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.filter-control select {
+  max-width: 150px;
+  border: 0;
+  outline: 0;
+  color: #eaf1ff;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.filter-control select option {
+  color: #edf3ff;
+  background: #101b30;
+}
+
+.table-controls .table-search {
+  min-width: 175px;
+  padding: 8px 12px;
+}
+
+.table-controls .table-search input {
+  width: 135px;
+  min-width: 0;
+}
+
+@media (max-width: 1200px) {
+  .insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .insights-section {
+    padding: 16px;
+  }
+
+  .insights-heading {
+    align-items: flex-start;
+  }
+
+  .table-card .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .table-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insights-heading {
+    flex-direction: column;
+  }
+
+  .table-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .filter-control,
+  .table-controls .table-search {
+    width: 100%;
+  }
+
+  .filter-control {
+    justify-content: space-between;
+  }
+
+  .filter-control select {
+    max-width: 65%;
+  }
+
+  .table-controls .table-search input {
+    width: 100%;
+  }
+}

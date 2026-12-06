@@ -13,6 +13,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="premium.css">
+  <link rel="stylesheet" href="stage2.css">
 </head>
 
 <body>
@@ -43,9 +44,9 @@
           <span>Customers</span>
         </a>
 
-        <a href="#customers" class="menu-item">
-          <i class="fa-solid fa-cart-shopping"></i>
-          <span>Orders</span>
+        <a href="#churnFactors" class="menu-item">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Churn Factors</span>
         </a>
       </nav>
 
@@ -128,9 +129,24 @@
 
         </section>
 
+        <!-- EXECUTIVE INSIGHTS: calculated from the current dataset -->
+        <section class="insights-section" id="executiveInsights">
+          <div class="insights-heading">
+            <div>
+              <span class="eyebrow">EXECUTIVE SUMMARY</span>
+              <h2>Key Churn Insights</h2>
+              <p>Highlights calculated directly from the customer dataset.</p>
+            </div>
+            <span class="insights-live"><i class="fa-solid fa-circle"></i> Live dataset</span>
+          </div>
+          <div class="insights-grid" id="insightsGrid" aria-live="polite">
+            <div class="insight-card"><span class="insight-label">Preparing insights</span><strong>—</strong><small>Reading customer data</small></div>
+          </div>
+        </section>
+
 
         <!-- CHARTS -->
-        <section class="charts-grid">
+        <section class="charts-grid" id="analytics">
 
           <!-- Churn Trend -->
           <div class="card chart-card">
@@ -299,14 +315,25 @@
               <h2>Customer Data</h2>
             </div>
 
-            <div class="table-search">
-              <i class="fa-solid fa-magnifying-glass"></i>
-
-              <input
-                type="search"
-                id="searchBox"
-                placeholder="Search customers..."
-                aria-label="Search customers">
+            <div class="table-controls">
+              <label class="filter-control">
+                <span>Status</span>
+                <select id="statusFilter" aria-label="Filter by churn status">
+                  <option value="all">All customers</option>
+                  <option value="churned">Churned</option>
+                  <option value="retained">Retained</option>
+                </select>
+              </label>
+              <label class="filter-control">
+                <span>Category</span>
+                <select id="categoryFilter" aria-label="Filter by preferred order category">
+                  <option value="all">All categories</option>
+                </select>
+              </label>
+              <div class="table-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="searchBox" placeholder="Search customers..." aria-label="Search customers">
+              </div>
             </div>
 
           </div>
@@ -330,7 +357,6 @@
 
   <!-- JavaScript -->
 <script src="data.js"></script>
-<script src="table.js"></script>
 
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -338,7 +364,9 @@
 <!-- Violin Plot Plugin -->
 <script src="https://cdn.jsdelivr.net/npm/@sgratzl/chartjs-chart-boxplot@4.4.5/build/index.umd.min.js"></script>
 
-<!-- Main Charts -->
+<!-- Stage 2 enhancements must load before the dashboard charts -->
+<script src="stage2.js"></script>
+<script src="table.js"></script>
 <script src="charts.js"></script>
 
 </body>

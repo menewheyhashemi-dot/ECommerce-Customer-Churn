@@ -1,0 +1,31 @@
+CHURN DASHBOARD — STAGE 2 UPDATE
+
+WHAT CHANGED
+1. Added stage2.css for the Executive Insights panel and customer-table filters.
+2. Added stage2.js for dynamic insight calculations and shared Chart.js styling.
+3. Added Key Churn Insights cards:
+   - Overall churn rate
+   - Highest-churn preferred-order category (categories with at least 3 records)
+   - Satisfaction score with the highest observed churn rate
+   - Churn-rate comparison for customers with and without complaints
+4. Added customer-table filters for churn status and preferred-order category.
+5. Connected the header search field to the customer table search.
+6. Fixed the Cashback Amount table field mapping.
+7. Added the Analytics anchor and corrected the sidebar navigation label to Churn Factors.
+
+FILES
+- Keep stage2.js and stage2.css in the same folder as index.html.
+- The updated index.html already links both new files.
+- Keep the existing data.js, charts.js, style.css, and premium.css in that same folder.
+- Do not change the order of the script tags at the bottom of index.html.
+
+IMPORTANT
+- Insights are calculated from the included dataset when the page loads.
+- The complaint comparison is descriptive and does not prove that complaints cause churn.
+- The project still uses the original charts.js chart calculations.
+
+PUBLISH
+1. Extract this ZIP.
+2. Open the project folder and check that all files are together.
+3. Test index.html in a browser with an internet connection (Chart.js and the violin-plot plugin load from CDNs).
+4. Upload/commit the updated files to the same GitHub repository to publish the changes on GitHub Pages.
