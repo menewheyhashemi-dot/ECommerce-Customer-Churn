@@ -14,6 +14,7 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="premium.css">
   <link rel="stylesheet" href="stage2.css">
+  <link rel="stylesheet" href="hero.css">
 </head>
 
 <body>
@@ -61,68 +62,77 @@
     <!-- Main Content -->
     <main class="main-content">
 
-      <!-- Header -->
-<header class="header premium-header">
-
-    <div class="header-brand">
-
-        <span class="header-eyebrow">
-            CUSTOMER INTELLIGENCE PLATFORM
-        </span>
-
-        <h1>
-            E-commerce
-            <span>Customer Churn</span>
-        </h1>
-
-        <p>
-            Understand customer behavior.
-            Discover churn patterns. Make smarter decisions.
-        </p>
-
-    </div>
-
-    <div class="header-actions">
-
-        <div class="system-status">
-            <span class="status-dot"></span>
-            Analytics Dashboard
+      <!-- Top bar -->
+      <header class="header">
+        <div class="topbar-context">
+          <span class="topbar-kicker">CUSTOMER INTELLIGENCE PLATFORM</span>
+          <p>Analytics workspace <span class="topbar-divider">/</span> Overview</p>
         </div>
 
         <div class="header-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search"
+            placeholder="Search for customers..."
+            id="headerSearch"
+            aria-label="Search for customers">
+          <span class="search-shortcut">⌘ K</span>
+        </div>
+      </header>
 
-            <input
-                type="search"
-                placeholder="Search for customers..."
-                id="headerSearch"
-            >
+      <!-- Premium Hero Section -->
+      <section class="hero-section" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="hero-status">
+            <span class="hero-status-dot"></span>
+            CUSTOMER ANALYTICS · LIVE DATASET
+          </div>
+
+          <p class="hero-overline">TURN CUSTOMER DATA INTO CLARITY</p>
+          <h1 id="heroTitle">See the signals.<br><span>Stop the churn.</span></h1>
+          <p class="hero-description">
+            Understand customer behavior, uncover the patterns behind churn,
+            and make smarter retention decisions with one unified view.
+          </p>
+
+          <div class="hero-actions">
+            <a class="hero-primary-action" href="#analytics">
+              Explore analytics
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="hero-secondary-action" href="#customers">
+              <i class="fa-solid fa-users" aria-hidden="true"></i>
+              View customers
+            </a>
+          </div>
+
+          <div class="hero-footnote">
+            <span class="hero-footnote-icon"><i class="fa-solid fa-shield-halved"></i></span>
+            <span>Insights calculated from your customer dataset</span>
+          </div>
         </div>
 
-    </div>
+        <div class="hero-art" aria-label="3D neon e-commerce analytics illustration" role="img">
+          <div class="hero-art-glow"></div>
+          <div class="hero-orbit hero-orbit-one"></div>
+          <div class="hero-orbit hero-orbit-two"></div>
+          <div class="hero-floating-chip hero-chip-top">
+            <span class="chip-icon"><i class="fa-solid fa-chart-line"></i></span>
+            <span><strong>Behavior insights</strong><small>Patterns in motion</small></span>
+          </div>
+          <div class="hero-floating-chip hero-chip-bottom">
+            <span class="chip-icon purple"><i class="fa-solid fa-user-group"></i></span>
+            <span><strong>Customer focus</strong><small>Retention starts here</small></span>
+          </div>
+          <img src="assets/hero-visual.png"
+               alt="Glowing 3D shopping bag, cart and holographic analytics charts"
+               class="hero-image">
+        </div>
 
-</header>
-
+        <div class="hero-bottom-line" aria-hidden="true"></div>
+      </section>
 
       <!-- Dashboard Content -->
       <!-- Dashboard Content -->
-<section class="overview-heading">
-
-    <div>
-        <span class="overview-label">OVERVIEW</span>
-        <h2>Business Performance</h2>
-        <p>
-            A real-time overview of customer retention
-            and churn performance.
-        </p>
-    </div>
-
-    <div class="overview-indicator">
-        <i class="fa-solid fa-database"></i>
-        Dataset-driven metrics
-    </div>
-
-</section>
 
       <div class="content-grid">
 
