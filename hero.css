@@ -445,3 +445,193 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* =========================================================
+   AMBIENT MOTION BACKGROUND — FULL DASHBOARD
+   Decorative CSS only: no canvas, JS timers, or data changes.
+========================================================= */
+.dashboard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Keep the application UI above the decorative scene. */
+.dashboard > .sidebar,
+.dashboard > .main-content {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+  background:
+    radial-gradient(ellipse at 68% 12%, rgba(19, 85, 170, .10), transparent 34%),
+    radial-gradient(ellipse at 94% 72%, rgba(109, 65, 190, .075), transparent 30%);
+}
+
+.ambient-orb {
+  position: absolute;
+  display: block;
+  width: clamp(240px, 34vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: .20;
+  will-change: transform;
+}
+
+.ambient-orb-cyan {
+  top: 5%;
+  left: 28%;
+  background: radial-gradient(circle, rgba(27, 204, 245, .72), transparent 68%);
+  animation: ambientDriftOne 24s ease-in-out infinite alternate;
+}
+
+.ambient-orb-blue {
+  top: 34%;
+  right: -12%;
+  width: clamp(280px, 38vw, 590px);
+  background: radial-gradient(circle, rgba(48, 112, 255, .68), transparent 69%);
+  animation: ambientDriftTwo 29s ease-in-out infinite alternate;
+}
+
+.ambient-orb-violet {
+  bottom: -18%;
+  left: 32%;
+  width: clamp(220px, 31vw, 460px);
+  background: radial-gradient(circle, rgba(153, 91, 255, .58), transparent 70%);
+  animation: ambientDriftThree 26s ease-in-out infinite alternate;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .12;
+  background-image:
+    linear-gradient(rgba(111, 169, 235, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 169, 235, .10) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at 68% 42%, #000 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at 68% 42%, #000 0%, transparent 76%);
+}
+
+/* Tiny light points drifting slowly across the background. */
+.ambient-particles {
+  position: absolute;
+  inset: -20%;
+  opacity: .42;
+  background-image:
+    radial-gradient(circle, rgba(119, 231, 255, .9) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(125, 160, 255, .75) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(194, 155, 255, .7) 0 1px, transparent 2px);
+  background-size: 137px 151px, 191px 173px, 223px 211px;
+  background-position: 0 0, 43px 67px, 91px 24px;
+  animation: particleFieldDrift 48s linear infinite;
+}
+
+.ambient-streak {
+  position: absolute;
+  display: block;
+  width: min(52vw, 720px);
+  height: 1px;
+  opacity: 0;
+  transform: rotate(-24deg);
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, rgba(88, 220, 255, .0) 20%, rgba(88, 220, 255, .7) 50%, rgba(151, 129, 255, .3) 72%, transparent);
+  filter: drop-shadow(0 0 5px rgba(65, 190, 255, .7));
+}
+
+.ambient-streak-one {
+  top: 28%;
+  left: 48%;
+  animation: ambientStreak 13s ease-in-out 2s infinite;
+}
+
+.ambient-streak-two {
+  top: 72%;
+  left: 18%;
+  width: min(38vw, 520px);
+  animation: ambientStreak 17s ease-in-out 7s infinite;
+}
+
+.ambient-ring {
+  position: absolute;
+  display: block;
+  width: clamp(190px, 25vw, 360px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(88, 205, 255, .11);
+  border-radius: 50%;
+  box-shadow: inset 0 0 35px rgba(56, 155, 255, .025), 0 0 28px rgba(56, 155, 255, .025);
+  opacity: .48;
+}
+
+.ambient-ring-one {
+  top: 18%;
+  right: 7%;
+  animation: ambientRingFloat 21s ease-in-out infinite alternate;
+}
+
+.ambient-ring-two {
+  bottom: -9%;
+  left: 19%;
+  width: clamp(150px, 19vw, 270px);
+  border-color: rgba(177, 133, 255, .12);
+  animation: ambientRingFloat 25s ease-in-out -8s infinite alternate-reverse;
+}
+
+@keyframes ambientDriftOne {
+  from { transform: translate3d(-28px, -12px, 0) scale(.92); }
+  to   { transform: translate3d(70px, 55px, 0) scale(1.12); }
+}
+
+@keyframes ambientDriftTwo {
+  from { transform: translate3d(24px, -36px, 0) scale(1); }
+  to   { transform: translate3d(-85px, 48px, 0) scale(.9); }
+}
+
+@keyframes ambientDriftThree {
+  from { transform: translate3d(-35px, 22px, 0) scale(.9); }
+  to   { transform: translate3d(65px, -42px, 0) scale(1.13); }
+}
+
+@keyframes particleFieldDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-90px, -130px, 0); }
+}
+
+@keyframes ambientStreak {
+  0%, 12% { opacity: 0; transform: translate3d(-30px, 18px, 0) rotate(-24deg) scaleX(.55); }
+  24% { opacity: .58; }
+  48% { opacity: .18; transform: translate3d(210px, -65px, 0) rotate(-24deg) scaleX(1); }
+  62%, 100% { opacity: 0; transform: translate3d(330px, -105px, 0) rotate(-24deg) scaleX(.7); }
+}
+
+@keyframes ambientRingFloat {
+  from { transform: translate3d(0, 0, 0) rotate(-12deg) scale(.96); }
+  to   { transform: translate3d(18px, -24px, 0) rotate(12deg) scale(1.04); }
+}
+
+@media (max-width: 700px) {
+  .ambient-grid { opacity: .07; background-size: 42px 42px; }
+  .ambient-orb { opacity: .13; filter: blur(58px); }
+  .ambient-streak { display: none; }
+  .ambient-ring { opacity: .22; }
+  .ambient-particles { opacity: .25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-scene *,
+  .ambient-scene *::before,
+  .ambient-scene *::after {
+    animation: none !important;
+  }
+  .ambient-particles { opacity: .16; }
+}
