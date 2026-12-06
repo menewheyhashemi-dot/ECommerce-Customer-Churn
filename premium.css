@@ -610,3 +610,48 @@ input:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+/* FOUR CHURN CHARTS — DARK PREMIUM */
+
+#churnFactors.new-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    align-items: stretch;
+}
+
+#churnFactors .chart-card {
+    min-width: 0;
+    padding: 14px;
+}
+
+#churnFactors .section-title h2 {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+#churnFactors .chart-description {
+    font-size: 11px;
+    line-height: 1.5;
+    min-height: 48px;
+}
+
+#churnFactors .chart-wrapper {
+    height: 245px;
+    position: relative;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    #churnFactors.new-charts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #churnFactors.new-charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
