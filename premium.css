@@ -1017,3 +1017,88 @@ input:focus-visible {
         transition: none;
     }
 }
+
+/* =========================================
+   STAGE 3 — ADVANCED CHART PANELS
+========================================= */
+
+.chart-card {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(84, 217, 244, 0.12);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 34, 59, 0.96),
+            rgba(10, 19, 36, 0.98)
+        );
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+/* Subtle top glow */
+
+.chart-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(84, 217, 244, .6),
+        transparent
+    );
+}
+
+/* Hover effect */
+
+.chart-card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(84, 217, 244, .28);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .25),
+        0 0 20px rgba(84, 217, 244, .05);
+}
+
+/* Chart headings */
+
+.chart-card .section-title {
+    margin-bottom: 20px;
+}
+
+.chart-card .section-title h2 {
+    font-size: 15px;
+    letter-spacing: -.3px;
+}
+
+/* Chart canvas */
+
+.chart-wrapper canvas {
+    max-width: 100%;
+}
+
+/* Descriptions */
+
+.chart-description {
+    line-height: 1.8;
+    color: #9BAEC8;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .chart-card {
+        transition: none;
+    }
+}

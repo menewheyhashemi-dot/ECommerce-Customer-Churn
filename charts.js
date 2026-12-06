@@ -1,3 +1,88 @@
+
+/* =========================================
+   STAGE 3 — GLOBAL CHART DESIGN SYSTEM
+========================================= */
+
+// Global typography
+Chart.defaults.color = "#A8B6CC";
+
+Chart.defaults.font.family =
+    "'Inter', 'Segoe UI', sans-serif";
+
+Chart.defaults.font.size = 11;
+
+// Smooth chart animations
+Chart.defaults.animation = {
+    duration: 900,
+    easing: "easeOutQuart"
+};
+
+// Interaction
+Chart.defaults.interaction = {
+    mode: "index",
+    intersect: false
+};
+
+// Legend styling
+Chart.defaults.plugins.legend.labels = {
+    color: "#DCE7F7",
+    padding: 18,
+    usePointStyle: true,
+    pointStyle: "circle",
+    boxWidth: 8,
+    boxHeight: 8
+};
+
+// Tooltip styling
+Chart.defaults.plugins.tooltip = {
+    backgroundColor: "rgba(12, 24, 44, 0.96)",
+    titleColor: "#54D9F4",
+    bodyColor: "#F1F5F9",
+    borderColor: "rgba(84, 217, 244, 0.25)",
+    borderWidth: 1,
+    padding: 13,
+    cornerRadius: 10,
+    displayColors: true,
+    boxPadding: 5,
+    titleFont: {
+        size: 12,
+        weight: "bold"
+    },
+    bodyFont: {
+        size: 11
+    }
+};
+
+// Line chart styling
+Chart.defaults.elements.line = {
+    tension: 0.35,
+    borderWidth: 2
+};
+
+Chart.defaults.elements.point = {
+    radius: 3,
+    hoverRadius: 6,
+    borderWidth: 2
+};
+
+// Bar chart styling
+Chart.defaults.elements.bar = {
+    borderRadius: 7,
+    borderSkipped: false
+};
+
+// Grid styling
+Chart.defaults.scale.grid = {
+    color: "rgba(148, 163, 184, 0.10)",
+    drawBorder: false
+};
+
+// Axis styling
+Chart.defaults.scale.ticks = {
+    color: "#94A3B8",
+    padding: 8
+};
+
 /* =========================================
    1. CHURN DETECTION
 ========================================= */
