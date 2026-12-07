@@ -1017,3 +1017,40 @@ button:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   FIX — BACKGROUND SCROLL BEHAVIOR
+========================================= */
+
+/* Background effects should follow page scroll */
+
+.dashboard {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Main dashboard glow */
+.dashboard::before {
+    position: absolute !important;
+}
+
+/* Animated wave */
+.dashboard::after {
+    position: absolute !important;
+}
+
+/* Main content glow */
+.main-content {
+    position: relative;
+}
+
+.main-content::before {
+    position: absolute !important;
+}
+
+/* Prevent background effects from blocking clicks */
+.dashboard::before,
+.dashboard::after,
+.main-content::before {
+    pointer-events: none;
+}
