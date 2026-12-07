@@ -635,3 +635,32 @@
   }
   .ambient-particles { opacity: .16; }
 }
+
+/* =========================================
+   FIX — STICKY SIDEBAR
+========================================= */
+
+/* Allow sticky positioning to work */
+.dashboard {
+    overflow: visible !important;
+}
+
+/* Keep sidebar fixed in its scroll position */
+@media (min-width: 601px) {
+    .dashboard > .sidebar {
+        position: sticky !important;
+        top: 0;
+        align-self: flex-start;
+        height: 100vh;
+        min-height: 100vh;
+        flex-shrink: 0;
+        z-index: 20;
+        overflow-y: auto;
+    }
+}
+
+/* Keep main content scrollable normally */
+.dashboard > .main-content {
+    position: relative;
+    min-width: 0;
+}
